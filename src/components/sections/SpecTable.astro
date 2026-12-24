@@ -1,0 +1,147 @@
+---
+/**
+ * Tabela técnica no visual que o responsável pediu por imagem (docs/BRIEFING.md, "Tabela e dados para a cotação").
+ * Substitui o componente da biblioteca B2. Fundo, respiro e posição vêm de `SpecSupportStage.astro`;
+ * `tone` e `rhythm`, que a página passa pela composição, não são lidos aqui.
+ *
+ * No celular o nome da característica ocupa a linha inteira e os três valores ficam embaixo, um por coluna. Isso
+ * troca o `display` da tabela, por isso os `role` explícitos: sem eles o leitor de tela deixa de anunciá-la.
+ */
+import SectionHeader from '@components/SectionHeader.astro'
+import Button from '@components/Button.astro'
+import Icon from '@components/Icon.astro'
+import { cta } from '@data/content'
+import { specs } from '@data/sections/especificacoes'
+---
+
+<section id="especificacoes" class="grid gap-8">
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pl-8">
+    <SectionHeader
+      eyebrow={specs.eyebrow}
+      title={specs.title}
+      highlight={specs.titleHighlight}
+      text={specs.text}
+      width="4xl"
+      accent="tag"
+    />
+
+    <Button
+      cta="especificacoes-cta"
+      variant="blue"
+      class="w-full shrink-0 lg:mb-5 lg:w-auto xl:gap-3.5 xl:px-9 xl:py-4 xl:text-[clamp(1.15rem,1.42vw,1.4rem)]"
+    >
+      {cta.primary}
+    </Button>
+  </div>
+
+  <div class="flex flex-col overflow-hidden rounded-2xl border border-[#c3d5ec] bg-neutral-light shadow-[0_22px_44px_-32px_rgba(2,38,89,0.5)] xl:rounded-[20px]">
+    <div class="flex-1 overflow-x-auto">
+      <table role="table" class="spec-table h-full w-full border-collapse sm:table-fixed">
+        <caption class="sr-only">{specs.title}</caption>
+
+        <thead role="rowgroup">
+          <tr role="row" class="bg-brand-navy">
+            {specs.columns.map((column, c) => (
+              <th
+                role="columnheader"
+                scope="col"
+                class:list={[
+                  'px-2 py-3 font-sans text-[12px] leading-snug font-bold text-balance text-neutral-light sm:px-3 sm:py-3.5 sm:text-[13px] xl:text-[clamp(0.85rem,1.04vw,1.02rem)]',
+                  c === 0 && 'max-sm:sr-only',
+                ]}
+              >
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+
+        <tbody role="rowgroup">
+          {specs.rows.map((row) => (
+            <tr role="row" class:list={['spec-row', row.highlight && 'spec-row--highlight']}>
+              {row.cells.map((cell, c) =>
+                c === 0 ? (
+                  <th
+                    role="rowheader"
+                    scope="row"
+                    class="px-2 pt-3 pb-0.5 font-sans text-[13px] leading-snug font-extrabold text-brand-ink sm:px-3 sm:py-2.5 sm:text-[14px] xl:text-[clamp(0.9rem,1.08vw,1.06rem)]"
+                  >
+                    {cell}
+                  </th>
+                ) : (
+                  <td
+                    role="cell"
+                    class="px-2 pt-0.5 pb-3 font-sans text-[13px] leading-snug font-medium text-balance text-ink/85 sm:px-3 sm:py-2.5 sm:text-[14px] xl:text-[clamp(0.88rem,1.04vw,1.02rem)]"
+                  >
+                    {cell}
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="flex items-center gap-3.5 border-t border-[#d3e1f4] bg-[#e4eefc] px-4 py-3.5 font-sans text-[12px] leading-snug text-ink/90 sm:px-8 sm:text-[13px] lg:text-pretty xl:text-[clamp(12.6px,0.95vw,14.7px)]">
+      <Icon name={specs.noteIcon} class="size-6 shrink-0 text-brand-royal" />
+      <span aria-hidden="true" class="h-6 w-px shrink-0 bg-[#8fb0dc]"></span>
+      {specs.note}
+    </p>
+  </div>
+</section>
+
+<style>
+  .spec-table {
+    text-align: center;
+  }
+
+  .spec-row {
+    transition: background-color 200ms ease;
+  }
+
+  .spec-row:nth-child(even) {
+    background-color: #e9f1fc;
+  }
+
+  .spec-row:hover {
+    background-color: #d9e7fa;
+  }
+
+  /* Linha destacada: barra azul à esquerda, sem trocar a cor do texto. */
+  .spec-row--highlight th {
+    box-shadow: inset 4px 0 0 var(--color-brand-blue-bright);
+  }
+
+  @media (width < 40rem) {
+    .spec-table,
+    .spec-table thead,
+    .spec-table tbody {
+      display: block;
+    }
+
+    .spec-table tr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-inline: 0.25rem;
+    }
+
+    .spec-table tbody th {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (width >= 40rem) {
+    .spec-table th:first-child {
+      width: 27%;
+      padding-left: 1.75rem;
+      text-align: left;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spec-row {
+      transition: none;
+    }
+  }
+</style>
