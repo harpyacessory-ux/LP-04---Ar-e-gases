@@ -547,10 +547,9 @@ async function checkAssetSpecs(manifest) {
 
 /** Especificação das imagens da estrutura fixa, que não pertencem a nenhuma seção. */
 const FIXED_ASSET_SPECS = [
-  // Topo claro desta LP: logo horizontal, foto 16:9 e produtos recortados em camada própria.
+  // Topo claro desta LP: logo horizontal e foto larga, com os produtos nela.
   { dir: '.', match: 'LOGO', width: 480, height: 135, alpha: true },
-  { dir: '.', match: 'heroBg', width: 1920, height: 1080, alpha: false },
-  { dir: '.', match: 'heroProdutos', width: 860, height: 1080, alpha: true },
+  { dir: '.', match: 'heroBg', width: 1912, height: 1062, alpha: false },
   { dir: 'brands', width: 400, height: 160, alpha: null },
 ]
 

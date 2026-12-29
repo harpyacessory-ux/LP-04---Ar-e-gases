@@ -12,7 +12,6 @@ import type { IconName } from './icons'
 import type { Photo } from './types'
 
 import heroBg from '@assets/heroBg.jpg'
-import heroProdutos from '@assets/heroProdutos.png'
 
 /* ------------------------------------------------------------------ tipos */
 
@@ -68,10 +67,9 @@ export const hero = {
   audience: { icon: 'factory', label: 'Atendimento B2B para indústrias' },
   /** Selo sobre a foto: segunda parte em destaque. */
   tag: ['Soluções', 'Parker'],
-  banner: { src: heroBg, alt: 'Tubulação de ar comprimido em ambiente industrial' },
-  products: {
-    src: heroProdutos,
-    alt: 'Cartuchos filtrantes Parker HIGH FLOW TETPOR II e TETPOR AIR',
+  banner: {
+    src: heroBg,
+    alt: 'Cápsulas e cartuchos filtrantes Parker brancos, em vários tamanhos, diante de um fundo com estruturas moleculares',
   },
   points: [
     { icon: 'clock', line1: '41 anos de', line2: 'experiência acumulada' },
@@ -128,7 +126,6 @@ export const hero = {
   audience: TrustItem
   tag: readonly [string, string]
   banner: Photo
-  products: Photo
   points: readonly [HeroPoint, HeroPoint, HeroPoint]
   needs: { title: string; items: readonly [Need, Need, Need, Need, Need] }
 }

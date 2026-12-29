@@ -40,6 +40,8 @@ Nada de esterilidade total nem de "remove todas as bactérias". FDA, EC e USP ap
 
 Mesmo desenho da LP 01, com o título e o subtítulo do briefing. "Atendimento exclusivo para indústrias", do briefing, virou "Atendimento B2B para indústrias": "exclusivo" está nos claims proibidos.
 
+Em 29/12/2026 a foto do topo virou a imagem da Parker com cápsulas e cartuchos, enviada pelo responsável. Saíram dela a barra preta, a logo e a faixa amarela do canto; o fundo foi alargado para a curva não cortar os filtros. Parte do texto das etiquetas não é legível, e as cápsulas não estão entre os produtos da página.
+
 Os cinco cards de "O que você precisa resolver?" são as quatro aplicações do briefing mais a reposição, e já preenchem o "Interesse" na cotação.
 
 ## Vitrine
@@ -91,8 +93,8 @@ Os valores dos shortcodes são os padrões do plugin: o briefing não informou o
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `vitrine/produto-1.png` a `produto-3.png`        | Pacote do cliente, recortadas do fundo original e sem o reflexo: TETPOR II, TETPOR AIR e BIO-X                                                                                                       |
 | `LOGO.png`                                       | A mesma da LP 01, do catálogo em PDF do site da PROFILTRO                                                                                                                                            |
-| `heroBg.jpg`, `diferenciais/cenario.jpg`         | **Ilustrativas:** os mesmos ambientes da LP 01                                                                                                                                                       |
-| `heroProdutos.png`                               | **Montagem:** TETPOR AIR e HIGH FLOW TETPOR II, com sombra                                                                                                                                           |
+| `heroBg.jpg`                                     | Imagem da Parker enviada pelo responsável em 29/12/2026, com o fundo alargado                                                                                                                        |
+| `diferenciais/cenario.jpg`                       | **Ilustrativa:** o mesmo ambiente da LP 01                                                                                                                                                           |
 | `diferenciais/pessoa.png`                        | **Montagem:** HIGH FLOW BIO-X (girado) e TETPOR AIR, com sombra e reflexo                                                                                                                            |
 | `aplicacoes/aplicacao-1.png` a `aplicacao-4.png` | Fotos do site da PROFILTRO, só recortadas: tanques de inox, envase, vasos sanitários domnick hunter e área limpa. A de laticínios mostra os vasos, não um laticínio, e o original é pequeno (365 px) |
 | `og.jpg`                                         | Imagem de compartilhamento, com a arte e o título do topo                                                                                                                                            |
